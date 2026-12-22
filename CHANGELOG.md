@@ -1,5 +1,44 @@
 # Changelog
 
+## [2026.12.16](https://github.com/jdx/mise/releases/tag/v2026.12.16) - 2026-12-22
+
+### 🚀 Features
+
+- **(bootstrap)** add opt-in full -Syu upgrades for pacman and AUR helpers by @jdx in [#17314](https://github.com/jdx/mise/pull/17314)
+- **(bootstrap)** run on_change commands after a bootstrap file changes by @jdx in [#17319](https://github.com/jdx/mise/pull/17319)
+- **(dotfiles)** keep what apply --force replaces in the state directory by @jdx in [#17322](https://github.com/jdx/mise/pull/17322)
+- **(nix)** remove unused mise nix build outputs automatically by @jdx in [#17336](https://github.com/jdx/mise/pull/17336)
+- **(templates)** add worktree_slot filter by @jdx in [#17311](https://github.com/jdx/mise/pull/17311)
+- **(upgrade)** write conventional commit messages for upgrade groups, set by commit_message by @jdx in [#17244](https://github.com/jdx/mise/pull/17244)
+
+### 🐛 Bug Fixes
+
+- **(bootstrap)** install tap casks that name an arch suffix for only one CPU by @jdx in [#17302](https://github.com/jdx/mise/pull/17302)
+- **(install)** keep identity-layout receipts out of installation directories by @jdx in [#17321](https://github.com/jdx/mise/pull/17321)
+- **(task)** pass -- only to npm in imported node scripts by @jdx in [#17310](https://github.com/jdx/mise/pull/17310)
+- **(trust)** say when a config needs no trust in trust --show by @jdx in [#17306](https://github.com/jdx/mise/pull/17306)
+
+### 📚 Documentation
+
+- **(daemons)** show how to run a command when a daemon is ready by @jdx in [#17304](https://github.com/jdx/mise/pull/17304)
+- show how to restart a server after mise up upgrades it by @jdx in [#17301](https://github.com/jdx/mise/pull/17301)
+
+### 🧪 Testing
+
+- **(nix)** support the default macOS temp directory in unit tests by @jdx in [#17303](https://github.com/jdx/mise/pull/17303)
+
+### 📦 Registry
+
+- update jdix description by @jdx in [#17333](https://github.com/jdx/mise/pull/17333)
+
+### 📦 Aqua Registry Updates
+
+#### New Packages (3)
+
+- [`slsa-framework/verifier`](https://github.com/slsa-framework/verifier)
+- [`snowops-oss/snowopslabs`](https://github.com/snowops-oss/snowopslabs)
+- [`tedilabs/terrafin`](https://github.com/tedilabs/terrafin)
+
 ## [2026.12.15](https://github.com/jdx/mise/releases/tag/v2026.12.15) - 2026-12-21
 
 ### 🚀 Features
