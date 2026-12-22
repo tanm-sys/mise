@@ -390,6 +390,16 @@ pub(super) fn normalize_parts(
     if rel_str.is_empty() {
         return raw();
     }
+    // A pattern anchored as written, by a directory component or an absolute
+    // path, must stay anchored after re-expression. When nothing but the file
+    // name is left of it, gitignore reads the result as floating and matches
+    // that name in every directory below the root. The leading slash keeps it
+    // anchored where the normalization put it.
+    let rel_str = if (body_path.is_absolute() || body.contains('/')) && !rel_str.contains('/') {
+        format!("/{rel_str}")
+    } else {
+        rel_str
+    };
     let rel_str = if rel_str.starts_with(['!', '#']) {
         format!("\\{rel_str}")
     } else {
@@ -766,6 +776,35 @@ mod tests {
         let sources = vec!["../../outside/**".to_string()];
         let matcher = build_source_matcher(match_root, task_cwd, &sources);
         assert!(is_source(&matcher, Path::new("/outside/x")));
+    }
+
+    /// An anchored pattern that normalizes to a bare file name at the match
+    /// root must stay anchored there. Re-expressed without a directory
+    /// component, gitignore would read it as floating and match the same file
+    /// name in every directory below the root.
+    #[test]
+    #[cfg(unix)]
+    fn matcher_parent_relative_file_at_root_stays_anchored() {
+        let match_root = Path::new("/workspace");
+        let task_cwd = Path::new("/workspace/b");
+        let sources = vec!["../shared.txt".to_string()];
+        let matcher = build_source_matcher(match_root, task_cwd, &sources);
+        assert!(is_source(&matcher, Path::new("/workspace/shared.txt")));
+        assert!(!is_source(&matcher, Path::new("/workspace/a/shared.txt")));
+        assert!(!is_source(&matcher, Path::new("/workspace/b/shared.txt")));
+    }
+
+    /// A glob with the same shape floats the same way once normalized, so the
+    /// anchor has to survive for it too.
+    #[test]
+    #[cfg(unix)]
+    fn matcher_parent_relative_glob_at_root_stays_anchored() {
+        let match_root = Path::new("/workspace");
+        let task_cwd = Path::new("/workspace/b");
+        let sources = vec!["../*.txt".to_string()];
+        let matcher = build_source_matcher(match_root, task_cwd, &sources);
+        assert!(is_source(&matcher, Path::new("/workspace/shared.txt")));
+        assert!(!is_source(&matcher, Path::new("/workspace/a/shared.txt")));
     }
 
     #[test]
