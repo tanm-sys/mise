@@ -189,7 +189,7 @@ indenter = "0.3"
 indexmap = { version = "2", features = ["serde"] }
 clx = "3"
 indoc = "2"
-itertools = "0.15"
+itertools = "0.16"
 jdx-tar = "1"
 jiff = "1"
 # Rattler still exposes jiff 0.2 timestamps.
